@@ -1,16 +1,16 @@
-/* Independent fixed-server SISI loader. Does not modify tester.js or Lampa settings. */
+/* Independent SISI loader. Does not change Lampa settings. */
 (function () {
     'use strict';
-    var flag = 'sisi_fixed_109_172_86_65';
+    var flag = 'sisi_fixed_109_172_87_190';
     if (window[flag]) return;
     window[flag] = true;
     function start() {
         try {
             Lampa.Platform.tv();
-            Lampa.Utils.putScriptAsync(['http://150.241.116.154/sisi.js'], function () {});
+            Lampa.Utils.putScriptAsync(['http://109.172.87.190:9118/sisi.js'], function () {});
         } catch (error) {
             window[flag] = false;
-            Lampa.Noty.show('Не удалось загрузить SISI с 109.172.86.65');
+            Lampa.Noty.show('Не удалось запустить загрузчик SISI');
         }
     }
     if (window.appready) start();
